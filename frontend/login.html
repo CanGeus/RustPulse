@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RustPulse — Sign in</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23152b57'/%3E%3Cpath d='M4 16h5l3-8 4 16 3-8h9' fill='none' stroke='%23efc629' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body data-page="login" class="min-h-full bg-navy-800 text-slate-100 antialiased">
+    <div class="relative flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950 px-4 py-10">
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+            <div class="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-navy-600/35 blur-3xl"></div>
+            <div class="absolute -bottom-32 -right-16 h-80 w-80 rounded-full bg-accent/15 blur-3xl"></div>
+        </div>
+
+        <main class="relative w-full max-w-md">
+            <div class="mb-6 flex items-center gap-3">
+                <span class="brand-mark">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2 12h4l2.5-6 3.5 12 2.5-6H22"></path>
+                    </svg>
+                </span>
+                <div>
+                    <p class="text-lg font-bold tracking-tight text-white">RustPulse</p>
+                    <p class="text-xs text-slate-400">Self-hosted uptime monitoring</p>
+                </div>
+            </div>
+
+            <div class="panel p-6 sm:p-8">
+                <h1 id="auth-title" class="text-xl font-bold text-navy-950">Sign in</h1>
+                <p id="auth-subtitle" class="mt-1 text-sm text-slate-500">Use the admin account to open the dashboard.</p>
+
+                <div id="auth-error" class="mt-4 hidden rounded-lg border border-down/30 bg-down/5 px-3 py-2 text-sm text-down" role="alert"></div>
+
+                <form id="auth-form" class="mt-5 space-y-4" novalidate>
+                    <div>
+                        <label for="auth-username" class="field-label">Username</label>
+                        <input id="auth-username" name="username" class="input" autocomplete="username"
+                               minlength="3" maxlength="64" spellcheck="false" required>
+                    </div>
+                    <div>
+                        <label for="auth-password" class="field-label">Password</label>
+                        <input id="auth-password" name="password" type="password" class="input"
+                               autocomplete="current-password" minlength="8" maxlength="128" required>
+                    </div>
+                    <div id="auth-confirm-wrap" class="hidden">
+                        <label for="auth-confirm" class="field-label">Confirm password</label>
+                        <input id="auth-confirm" name="confirm" type="password" class="input"
+                               autocomplete="new-password" minlength="8" maxlength="128">
+                    </div>
+                    <button id="auth-submit" type="submit" class="btn btn-primary w-full">Sign in</button>
+                </form>
+
+                <p class="mt-5 text-center text-xs text-slate-400">
+                    Public status page:
+                    <a href="/status" class="font-semibold text-navy-700 hover:text-navy-900">/status</a>
+                </p>
+            </div>
+        </main>
+    </div>
+    <script src="/assets/app.js" defer></script>
+</body>
+</html>

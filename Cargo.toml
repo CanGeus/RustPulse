@@ -1,0 +1,74 @@
+[package]
+name = "rustpulse"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+description = "Self-hosted uptime and network monitoring in a single Rust binary"
+license = "MIT"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1.41", features = ["full"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+
+# Web framework & HTTP utilities
+axum = { version = "0.7", features = ["macros"] }
+axum-extra = { version = "0.9", features = ["cookie"] }
+tower = { version = "0.4", features = ["util"] }
+tower-http = { version = "0.5", features = ["fs", "trace", "compression-gzip", "cors", "timeout"] }
+
+# Database: SQLite only, TLS-independent (cross-platform friendly)
+sqlx = { version = "0.8", default-features = false, features = [
+    "runtime-tokio",
+    "sqlite",
+    "migrate",
+    "chrono",
+    "macros",
+] }
+
+# HTTP client: rustls only, never OpenSSL/native-tls
+reqwest = { version = "0.12", default-features = false, features = [
+    "rustls-tls",
+    "json",
+] }
+
+# Network checks
+surge-ping = "0.8"
+x509-parser = "0.17"
+
+# Embedded frontend assets
+rust-embed = "8.5"
+mime_guess = "2.0"
+
+# Authentication
+argon2 = "0.5"
+rand = "0.8"
+hex = "0.4"
+
+# Serialization, time, configuration, logging
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4.5", features = ["derive", "env"] }
+dotenvy = "0.15"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Utilities
+anyhow = "1.0"
+thiserror = "2.0"
+async-trait = "0.1"
+futures-util = "0.3"
+url = "2.5"
+
+[lints.cargo]
+# The complete cross-platform dependency set is declared up front. Crates used
+# by later phases (checkers, API auth, SSE, embedded UI) are not referenced yet.
+unused_dependencies = "allow"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

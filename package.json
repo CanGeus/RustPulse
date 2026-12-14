@@ -1,0 +1,12 @@
+{
+  "name": "rustpulse-frontend",
+  "private": true,
+  "description": "Offline Tailwind build for the RustPulse UI embedded with rust-embed",
+  "scripts": {
+    "build:css": "tailwindcss -i ./frontend/assets/tailwind.css -o ./frontend/assets/app.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
