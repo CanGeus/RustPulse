@@ -1,7 +1,7 @@
 # HANDOVER — RustPulse
 
 **Status proyek:** Fase 1–6 selesai (implementasi + verifikasi historis).
-**Terakhir diperbarui:** 2026-12-14
+**Terakhir diperbarui:** 2026-12-15
 **Versi dokumen:** 2.0 (ditulis ulang agar portabel dan bebas path mesin)
 **Package Cargo:** `rustpulse` (versi `0.1.0`)
 **Dokumen acuan produk:** `PRD.md` v1.0 — **dibekukan, jangan diedit tanpa izin user**.
@@ -38,9 +38,9 @@
 
 - Kode awalnya dibuat dengan bantuan agen AI di komputer lain, lalu dipindahkan
   sebagai folder proyek mandiri.
-- Folder ini **bukan repository Git** saat dokumen ini diperbarui; tidak ada
-  riwayat commit yang bisa dirujuk. Semua konteks penting sengaja ditulis di
-  dokumentasi.
+- Folder ini sekarang adalah **repository Git** (`origin` mengarah ke GitHub
+  `CanGeus/RustPulse`). Riwayat commit bisa berubah; dokumentasi tetap harus
+  memuat konteks penting yang dibutuhkan untuk melanjutkan pekerjaan.
 - Dokumentasi tidak boleh bergantung pada lokasi folder. Perintah selalu
   dijalankan dari root proyek (folder yang berisi `Cargo.toml`).
 
@@ -488,6 +488,16 @@ Catatan:
 
 *Catatan:* `cargo clippy --all-targets` dan `cargo build --release` tidak dijalankan ulang pada change request UI/UX ini (angka release binary/RSS di atas tetap historis).
 
+### 9.2. Verifikasi change request dokumentasi publik (`2026-12-15`, Windows x86_64 MSVC)
+
+| Pemeriksaan | Hasil |
+| :--- | :--- |
+| `cargo fmt --all -- --check` | ✅ bersih |
+| `cargo check` | ✅ exit 0 |
+| `cargo test` | ✅ 45 test lulus, 0 gagal |
+
+*Catatan:* tidak ada perubahan kode/migration. Perubahan hanya dokumentasi/struktur dokumen (`README.md` diringkas, tambah `docs/user-guide.md`, `docs/development.md`, `LICENSE`, dan koreksi konteks repo Git di `HANDOVER.md`).
+
 ---
 
 ## 10. PRD vs implementasi
@@ -520,9 +530,9 @@ Hanya pertanyaan yang masih benar-benar belum diputuskan:
    `X-Forwarded-Proto`)?
 3. **Verifikasi lintas platform:** apakah akan disiapkan CI matrix Linux/macOS
    agar klaim cross-platform punya bukti nyata?
-4. **Versioning:** folder ini belum berupa repository Git. Apakah akan
-   diinisialisasi repository baru (tanpa membawa `.env`/DB) untuk riwayat
-   perubahan?
+4. **Versioning/release workflow:** repository Git sudah ada; apakah perlu
+   strategi rilis/branching dan CI (fmt/check/test/build matrix) untuk
+   mendukung distribusi publik lintas platform?
 
 Keputusan yang sudah final: sesi di tabel `sessions`, single admin,
 export/import konfigurasi saja, `PENDING` diabaikan untuk uptime, channel via
@@ -553,6 +563,8 @@ Aturan portabilitas dokumen:
   atau nama mesin.
 - Tanggal ISO 8601; hasil historis diberi label.
 - Satu sumber status: `HANDOVER.md` bagian 2.
+- README adalah pintu masuk ringkas; detail penggunaan/pengembangan dipisah ke
+  `docs/user-guide.md` dan `docs/development.md`.
 - Jangan menyalin spesifikasi PRD ke dokumen lain; cukup rujuk.
 - Jangan menulis token, password, URL webhook asli, atau isi `.env`.
 
